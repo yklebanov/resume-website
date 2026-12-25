@@ -12,35 +12,26 @@ hosted on [GitHub Pages](https://pages.github.com).
   publishes [src/](src) to GitHub Pages on every push to `main` (enable
   Pages in the repo's Settings → Pages, source: **GitHub Actions**).
 
-## Releases & changelog
+## Changelog
 
-[.github/workflows/release.yml](.github/workflows/release.yml) runs on every
-push to `main` and uses [git-cliff](https://git-cliff.org) (configured in
-[cliff.toml](cliff.toml)) to automatically version the project:
+[CHANGELOG.md](CHANGELOG.md) is updated as part of each PR. A `pre-push` hook
+([scripts/update-changelog.sh](scripts/update-changelog.sh)) uses
+[git-cliff](https://git-cliff.org) (configured in [cliff.toml](cliff.toml)) to
+build it from `main` plus the PR title, under the next
+[SemVer](https://semver.org) version (`feat:` bumps minor, `fix:` bumps patch).
+If the file is out of date, the hook
+rewrites it and stops the push so you can commit it and push again.
 
-1. Computes the next [SemVer](https://semver.org) version from commits since
-   the last tag — `feat:` commits bump minor, `fix:`/other conventional
-   commits bump patch, breaking changes (`!` or a `BREAKING CHANGE:`
-   footer) bump major. Commits matching `chore|ci|docs|style|test` don't
-   trigger a bump on their own (see `[bump]` in `cliff.toml`).
-2. If there's something release-worthy, creates and pushes a new git tag
-   (e.g. `v0.2.0`), regenerates [CHANGELOG.md](CHANGELOG.md) so those
-   commits move from "Unreleased" into that version's section, commits it
-   as `chore(release): vX.Y.Z`, and publishes a
-   [GitHub Release](../../releases) with that section as its notes.
-3. If nothing would bump the version (e.g. only `chore`/`docs` commits),
-   it's a no-op.
+- Use [Conventional Commits](https://www.conventionalcommits.org) for PR titles
+  (`feat:`, `fix:`, etc.). `chore|ci|docs|style|test` entries are left out.
+- Before a PR exists, the branch's first commit subject stands in for the title.
+- If you rename a PR, the changelog catches up on your next push.
+- The file is regenerated each time, so manual edits are overwritten.
+- After a merge, [release.yml](.github/workflows/release.yml) tags the newest
+  version in the changelog and publishes a [GitHub Release](../../releases).
 
-[CHANGELOG.md](CHANGELOG.md) follows the
-[Keep a Changelog](https://keepachangelog.com) format (`Added`/`Changed`/
-`Fixed`/`Security`/etc. sections). Using
-[Conventional Commits](https://www.conventionalcommits.org) (`feat:`,
-`fix:`, etc.) is required for a commit to appear in it and drives both the
-grouping and the version bump — non-conventional commit messages are
-filtered out of the changelog entirely and don't affect versioning.
-
-To preview locally: `git-cliff --config cliff.toml` (or add
-`--bumped-version` to see what the next version would be).
+Install git-cliff with `brew install git-cliff`. The
+[GitHub CLI](https://cli.github.com) is used to read the PR title.
 
 ## Security tooling
 

@@ -1,5 +1,9 @@
 name: Release
 
+# The version and notes are written into CHANGELOG.md by the pre-push hook as
+# part of each PR. This only tags and publishes them, so nothing is pushed to
+# main.
+
 on:
   push:
     branches: [main]
@@ -10,58 +14,23 @@ permissions:
 
 jobs:
   release:
-    # Skip commits this job itself creates (the release tag + changelog
-    # commit), to avoid an infinite loop of the workflow triggering itself.
-    if: "!contains(github.event.head_commit.message, 'chore(release):')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
-      - name: Install git-cliff
-        uses: taiki-e/install-action@git-cliff
-
-      - name: Determine next version
-        id: version
-        run: |
-          current="$(git describe --tags --abbrev=0 2>/dev/null || echo '')"
-          next="$(git-cliff --config cliff.toml --bumped-version)"
-          echo "current=$current" >> "$GITHUB_OUTPUT"
-          echo "next=$next" >> "$GITHUB_OUTPUT"
-          if [ "$current" = "$next" ]; then
-            echo "release=false" >> "$GITHUB_OUTPUT"
-            echo "Nothing release-worthy since $current; skipping."
-          else
-            echo "release=true" >> "$GITHUB_OUTPUT"
-            echo "Releasing $next (previous: ${current:-none})"
-          fi
-
-      - name: Tag release
-        if: steps.version.outputs.release == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -a "${{ steps.version.outputs.next }}" -m "Release ${{ steps.version.outputs.next }}"
-          git push origin "${{ steps.version.outputs.next }}"
-
-      - name: Regenerate changelog
-        if: steps.version.outputs.release == 'true'
-        run: git-cliff --config cliff.toml -o CHANGELOG.md
-
-      - name: Commit changelog
-        if: steps.version.outputs.release == 'true'
-        run: |
-          git add CHANGELOG.md
-          git commit -m "chore(release): ${{ steps.version.outputs.next }}"
-          git push
-
-      - name: Create GitHub release
-        if: steps.version.outputs.release == 'true'
+      - name: Release the newest changelog version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git-cliff --config cliff.toml --current --strip header -o /tmp/release-notes.md
-          gh release create "${{ steps.version.outputs.next }}" \
-            --title "${{ steps.version.outputs.next }}" \
+          version="$(sed -n 's/^## \[\([0-9][^]]*\)\].*/\1/p' CHANGELOG.md | head -n 1)"
+          if [ -z "$version" ] || gh release view "v$version" >/dev/null 2>&1; then
+            echo "Nothing new to release."
+            exit 0
+          fi
+          awk -v heading="## [$version]" \
+            'index($0, heading) == 1 { found = 1; next } /^## \[/ { found = 0 } found' \
+            CHANGELOG.md > /tmp/release-notes.md
+          gh release create "v$version" \
+            --target "$GITHUB_SHA" \
+            --title "v$version" \
             --notes-file /tmp/release-notes.md

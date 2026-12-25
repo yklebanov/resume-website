@@ -43,3 +43,15 @@ repos:
         entry: trivy fs --exit-code 1 --severity HIGH,CRITICAL --quiet --scanners vuln,misconfig .
         language: system
         pass_filenames: false
+
+  # Keeps CHANGELOG.md current in each PR (requires git-cliff; uses gh for the
+  # PR title when available).
+  - repo: local
+    hooks:
+      - id: changelog
+        name: Update CHANGELOG.md
+        entry: scripts/update-changelog.sh
+        language: script
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
