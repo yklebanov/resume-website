@@ -42,4 +42,5 @@ jobs:
       - name: Run TruffleHog
         uses: trufflesecurity/trufflehog@v3.101.0
         with:
-          extra_args: --results=verified,unknown --fail
+          # The action already passes --fail; adding it again breaks the CLI.
+          extra_args: --results=verified,unknown
