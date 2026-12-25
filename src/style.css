@@ -1,78 +1,798 @@
-:root {
-  color-scheme: dark;
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-* {
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --border: #2b323b;
+  --accent: #818cf8;
+  --on-accent: #0d1117;
+  --accent-soft: rgb(129 140 248 / 9%);
+  --glow: rgb(129 140 248 / 40%);
+  --glow-mid: rgb(129 140 248 / 14%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --text: #12151c;
+  --muted: #57606a;
+  --border: #dcdfe8;
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(79 70 229 / 7%);
+  --glow: rgb(79 70 229 / 24%);
+  --glow-mid: rgb(79 70 229 / 8%);
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a,
+button,
+summary {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Header */
+
+.site-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: #0d1117;
-  color: #e6edf3;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  text-align: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
 }
 
-.container {
-  padding: 2rem;
+.mark {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  border-radius: 4px;
 }
 
-h1 {
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  margin: 0 0 0.5rem;
-  letter-spacing: -0.02em;
+.mark:hover {
+  color: var(--accent);
 }
 
-.subtitle {
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
-  color: #8b949e;
-  margin: 0 0 1.75rem;
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
+
+.site-nav a {
+  color: var(--muted);
+  border-radius: 4px;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.theme-btn .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* The button shows the theme it switches to. */
+:root .icon-moon,
+:root[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .icon-moon {
+  display: block;
+}
+
+/* Buttons that need JavaScript stay hidden without it. */
+:root:not(.js) .theme-btn,
+:root:not(.js) #contact-btn {
+  display: none;
+}
+
+/* Buttons */
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  flex-wrap: wrap;
 }
 
 .btn {
   appearance: none;
-  border: 1px solid #30363d;
+  display: inline-block;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #161b22;
-  color: #e6edf3;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
   padding: 0.6rem 1.4rem;
   cursor: pointer;
-  text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn:hover,
-.btn:focus-visible {
-  background: #21262d;
-  border-color: #8b949e;
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  border-color: var(--text);
+}
+
+.btn-text {
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+  border-color: transparent;
+  background: none;
+}
+
+.btn-text:hover {
+  border-color: transparent;
+  color: var(--accent);
+}
+
+/* Landing page */
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.5rem 2rem 1rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.role {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.role span {
+  display: block;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  column-gap: 1rem;
+  row-gap: 1rem;
+  margin-top: 1rem;
+}
+
+.portrait {
+  position: relative;
+  display: block;
+  grid-area: 1 / 2 / 3 / 3;
+  width: clamp(18rem, (100vh - 21rem) * 1.19, min(37rem, 46vw));
+}
+
+/* Soft glow behind the shoulders. */
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 6% -16% -16%;
+  background: radial-gradient(closest-side, var(--glow), var(--glow-mid) 45%, transparent);
+}
+
+.portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(#000 62%, rgb(0 0 0 / 82%) 71%, rgb(0 0 0 / 45%) 81%, rgb(0 0 0 / 18%) 89%, rgb(0 0 0 / 5%) 95%, transparent);
+  mask-image: linear-gradient(#000 62%, rgb(0 0 0 / 82%) 71%, rgb(0 0 0 / 45%) 81%, rgb(0 0 0 / 18%) 89%, rgb(0 0 0 / 5%) 95%, transparent);
+}
+
+/* The list's items take part in the grid above, two either side. */
+.cards {
+  display: contents;
+}
+
+.cards li {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  width: 100%;
+  max-width: 15rem;
+}
+
+.cards li:nth-child(even) {
+  grid-row: 2;
+  align-self: start;
+}
+
+.cards li:nth-child(n + 3) {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.card .icon {
+  color: var(--accent);
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.hero .actions {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.credit {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 2rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+/* About page */
+
+.page {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.section {
+  margin-top: 4rem;
+}
+
+.section h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.specialities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.speciality {
+  padding: 1.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.speciality .icon {
+  display: block;
+  margin-bottom: 0.875rem;
+  color: var(--accent);
+}
+
+.speciality h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.speciality p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.speciality:target {
+  border-color: var(--accent);
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--surface);
+}
+
+/* Experience */
+
+.job + .job {
+  margin-top: 1rem;
+}
+
+.job summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Inside the card, so the ring does not cover the first role when open. */
+.job summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.job summary::-webkit-details-marker {
+  display: none;
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.job summary > * {
+  grid-column: 2;
+}
+
+.job summary .tile {
+  grid-area: 1 / 1 / 4;
+}
+
+.job summary .chevron {
+  grid-area: 1 / 3 / 4;
+}
+
+.job h3,
+.entry h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.entry p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.roles {
+  font-size: 0.9375rem;
+}
+
+.meta,
+.role-dates {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.meta span {
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.job summary:hover .chevron {
+  color: var(--accent);
+}
+
+.job[open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Lines the text up with the company name: summary padding + tile + gap. */
+.job-body {
+  padding: 0.25rem 1.5rem 1.5rem 5.5rem;
+}
+
+.role-block + .role-block {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.role-block h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.role-dates + h4 {
+  margin-top: 0.625rem;
+}
+
+.bullets {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.role-dates + .bullets {
+  margin-top: 0.75rem;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1.125rem;
+}
+
+.bullets li + li {
+  margin-top: 0.5rem;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* TechStack */
+
+.section h3.row-label {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tools li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0.25rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.logo {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+
+.also {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.also + .also {
+  margin-top: 0.75rem;
+}
+
+.also strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Education and more */
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Contact page */
+
+.contact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 2rem 6rem;
+  text-align: center;
+}
+
+.contact h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.contact .subtitle {
+  margin: 0.75rem 0 1.75rem;
+  color: var(--muted);
+  font-size: 1.125rem;
 }
 
 .back-link {
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 .back-link a {
-  color: #8b949e;
-  text-decoration: none;
+  border-radius: 4px;
 }
 
-.back-link a:hover,
-.back-link a:focus-visible {
-  color: #e6edf3;
-  text-decoration: underline;
+.back-link a:hover {
+  color: var(--text);
+}
+
+/* Small screens */
+
+@media (max-width: 52rem) {
+  .hero {
+    justify-content: flex-start;
+  }
+
+  .stage {
+    display: block;
+  }
+
+  .portrait {
+    width: min(100%, 24rem);
+    margin: 0 auto;
+  }
+
+  .portrait::before {
+    inset: 6% -5% -10%;
+  }
+
+  .cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  .cards li:nth-child(n) {
+    grid-area: auto;
+    align-self: stretch;
+    max-width: none;
+  }
+
+  .hero .actions {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-header,
+  .hero,
+  .credit,
+  .page {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .site-header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .site-nav {
+    gap: 1.25rem;
+  }
+
+  .card {
+    gap: 0.625rem;
+    padding: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .credit {
+    text-align: center;
+  }
+
+  .page {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  .section {
+    margin-top: 3rem;
+  }
+
+  .specialities,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .job summary,
+  .entry {
+    padding: 1rem;
+  }
+
+  .job summary {
+    column-gap: 0.75rem;
+  }
+
+  .job summary .tile {
+    align-self: start;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .job-body {
+    padding: 0.25rem 1rem 1.25rem;
+  }
+
+  .tools {
+    gap: 0.5rem;
+  }
+
+  .tools li {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
