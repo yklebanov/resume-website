@@ -12,7 +12,7 @@ root=$(git rev-parse --show-toplevel)
 branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
 [ "$branch" = main ] && exit 0
 
-git fetch --quiet origin main ||
+git fetch --quiet --tags origin main ||
   echo "warning: could not fetch; using the last known origin/main" >&2
 
 # The open PR's title, formatted like GitHub's squash commit. Before the PR
@@ -28,8 +28,10 @@ fi
 tmp=$(mktemp -d)
 trap 'git -C "$root" worktree remove --force "$tmp/main" >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
 git worktree add --quiet --detach "$tmp/main" origin/main
+# --bump labels the pending entry with the next version. (--tag does not apply
+# to --with-commit entries.)
 (cd "$tmp/main" &&
-  git-cliff --config "$root/cliff.toml" --with-commit "$title" --output "$tmp/CHANGELOG.md")
+  git-cliff --config "$root/cliff.toml" --with-commit "$title" --bump --output "$tmp/CHANGELOG.md")
 
 # Compare with what is committed, since that is what gets pushed.
 if git show HEAD:CHANGELOG.md | cmp -s - "$tmp/CHANGELOG.md"; then

@@ -1,0 +1,36 @@
+name: Release
+
+# The version and notes are written into CHANGELOG.md by the pre-push hook as
+# part of each PR. This only tags and publishes them, so nothing is pushed to
+# main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Release the newest changelog version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^## \[\([0-9][^]]*\)\].*/\1/p' CHANGELOG.md | head -n 1)"
+          if [ -z "$version" ] || gh release view "v$version" >/dev/null 2>&1; then
+            echo "Nothing new to release."
+            exit 0
+          fi
+          awk -v heading="## [$version]" \
+            'index($0, heading) == 1 { found = 1; next } /^## \[/ { found = 0 } found' \
+            CHANGELOG.md > /tmp/release-notes.md
+          gh release create "v$version" \
+            --target "$GITHUB_SHA" \
+            --title "v$version" \
+            --notes-file /tmp/release-notes.md
