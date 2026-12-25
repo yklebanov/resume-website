@@ -1,4 +1,4 @@
-// Theme toggle. The saved theme is first applied by the inline script in each
+// Theme toggle. The saved theme is first applied by the inline script in the
 // page's <head>, so there is no flash of the wrong one.
 const root = document.documentElement;
 const themeBtn = document.getElementById("theme-btn");
@@ -34,6 +34,59 @@ if (themeBtn) {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) applyTheme(savedTheme());
   });
+}
+
+// Pauses and restarts the moving TechStack strip.
+const flow = document.getElementById("flow");
+const flowBtn = document.getElementById("flow-btn");
+
+if (flow && flowBtn) {
+  flowBtn.addEventListener("click", () => {
+    flowBtn.textContent = flow.classList.toggle("paused") ? "Play" : "Pause";
+  });
+}
+
+// Experience: one company at a time. Without JavaScript they are all shown.
+const tabs = [...document.querySelectorAll("#tabs [role=tab]")];
+
+function openTab(tab) {
+  for (const other of tabs) {
+    const open = other === tab;
+    other.setAttribute("aria-selected", open);
+    other.tabIndex = open ? 0 : -1;
+    document.getElementById(other.getAttribute("aria-controls")).classList.toggle("is-open", open);
+  }
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => openTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    const last = tabs.length - 1;
+    const next = {
+      ArrowDown: i === last ? 0 : i + 1,
+      ArrowRight: i === last ? 0 : i + 1,
+      ArrowUp: i === 0 ? last : i - 1,
+      ArrowLeft: i === 0 ? last : i - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    openTab(tabs[next]);
+    tabs[next].focus();
+  });
+});
+
+// Draws the line between the pipeline stages when they first come into view.
+const pipeline = document.getElementById("pipeline");
+
+if (pipeline) {
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    pipeline.classList.add("is-drawn");
+    seen.disconnect();
+  });
+  seen.observe(pipeline);
 }
 
 // Copies the contact email to the clipboard and shows brief feedback on

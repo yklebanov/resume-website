@@ -7,12 +7,13 @@ no build step.
 ## Layout
 
 - [src/](src) — the static site itself. `src/CNAME` pins the custom domain.
-  - [index.html](src/index.html) — landing page: portrait and four specialities
-  - [about.html](src/about.html) — About Me: proof for each speciality,
-    experience, TechStack and education
-  - [contact.html](src/contact.html) — LinkedIn and email
-  - [style.css](src/style.css) and [script.js](src/script.js) — shared by every
-    page. Keep them as the only CSS and JS files: the deploy workflow
+  - [index.html](src/index.html) — the whole site: opening, the four
+    specialities as pipeline stages, experience, TechStack, education and
+    contact
+  - [contact.html](src/contact.html) — forwards older links to the contact
+    section
+  - [style.css](src/style.css) and [script.js](src/script.js) — the only
+    styles and scripts. Keep it that way: the deploy workflow
     cache-busts those two names.
   - [images/](src/images) and [fonts/](src/fonts) — self-hosted, so the site
     makes no third-party requests

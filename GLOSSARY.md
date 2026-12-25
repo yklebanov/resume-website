@@ -8,6 +8,10 @@ The language used for the content of yashakleb.dev: what Yasha Klebanov is known
 One of the four areas Yasha is known for: DevSecOps, Supply Chain Security, Cloud Governance and FedRAMP Compliance.
 _Avoid_: Service, skill
 
+**Stage**:
+The step of the software pipeline a Speciality is shown under: Commit (DevSecOps), Build (Supply Chain Security), Run (Cloud Governance) and Audit (FedRAMP Compliance).
+_Avoid_: Phase, step
+
 **Supply Chain Security**:
 Securing how software is sourced, built, signed and updated.
 _Avoid_: Supply chain management
