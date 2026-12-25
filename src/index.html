@@ -1,20 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yasha Klebanov</title>
-  <meta name="description" content="Yasha Klebanov's personal website - coming soon." />
+  <meta name="description" content="Yasha Klebanov, Staff DevSecOps Engineer at Palo Alto Networks: DevSecOps, supply chain security, cloud governance and FedRAMP compliance." />
+  <meta name="theme-color" content="#4a46df" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    // Applied before first paint to avoid a flash of the wrong theme.
+    document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch (err) {}
+  </script>
+  <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <h1>Yasha Klebanov</h1>
-    <p class="subtitle">Coming soon.</p>
-    <div class="actions">
-      <a class="btn" href="contact.html">Contact Me</a>
-    </div>
+  <div class="field" id="top">
+    <header class="site-header">
+      <a class="mark" href="#top" aria-label="YK, back to top">YK</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="round-btn" id="theme-btn" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.8 6.8 0 0 0 20 14.5Z" /></svg>
+        </button>
+      </nav>
+    </header>
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-text">
+        <h1>Yasha <br />Klebanov</h1>
+        <p class="post">Staff DevSecOps Engineer at Palo Alto Networks</p>
+        <p class="hook">I'm a DevSecOps Engineer in Boston, and I make the secure way to ship software the easy way. I do it across GitHub, the software supply chain, Gov Cloud and commercial environments, and FedRAMP.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#specialities">See how <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <picture>
+          <source srcset="images/portrait.webp" type="image/webp" />
+          <img src="images/portrait.png" alt="Yasha Klebanov" width="1100" height="923" fetchpriority="high" />
+        </picture>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <!-- The four specialities, as the stages software passes through. -->
+    <section class="section" id="specialities" aria-labelledby="specialities-title">
+      <h2 class="visually-hidden" id="specialities-title">Specialities</h2>
+      <ol class="pipeline" id="pipeline" role="list">
+        <li class="stage" id="devsecops">
+          <div class="stage-head"><span class="stage-icon"><svg class="topic" viewBox="0 0 256 256" aria-hidden="true"><use href="images/specialities/devsecops.svg#icon" /></svg></span><span class="stage-name">Commit</span></div>
+          <h3>DevSecOps</h3>
+          <p>GitHub governance for 35+ organizations and 1,000+ developers. SCA/SAST checks with an approver process, and CI/CD pipelines with security gates built in.</p>
+        </li>
+        <li class="stage" id="supply-chain-security">
+          <div class="stage-head"><span class="stage-icon"><svg class="topic" viewBox="0 0 256 256" aria-hidden="true"><use href="images/specialities/supply-chain-security.svg#icon" /></svg></span><span class="stage-name">Build</span></div>
+          <h3>Supply Chain Security</h3>
+          <p>Unsigned container images blocked at deploy time. Automated remediation with a 56% fix acceptance rate and 32% fewer active findings in two months.</p>
+        </li>
+        <li class="stage" id="cloud-governance">
+          <div class="stage-head"><span class="stage-icon"><svg class="topic" viewBox="0 0 256 256" aria-hidden="true"><use href="images/specialities/cloud-governance.svg#icon" /></svg></span><span class="stage-name">Run</span></div>
+          <h3>Cloud Governance</h3>
+          <p>Gov Cloud and commercial environments. Serverless infrastructure moved to Terraform, and policy enforced in Kubernetes with Gatekeeper.</p>
+        </li>
+        <li class="stage" id="fedramp-compliance">
+          <div class="stage-head"><span class="stage-icon"><svg class="topic" viewBox="0 0 256 256" aria-hidden="true"><use href="images/specialities/fedramp-compliance.svg#icon" /></svg></span><span class="stage-name">Audit</span></div>
+          <h3>FedRAMP Compliance</h3>
+          <p>POA&amp;M vulnerabilities cut by more than 80% in roughly five weeks. Signature audit evidence produced for assessors.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="experience">
+        <div class="tabs" id="tabs" role="tablist" aria-labelledby="experience-title">
+          <button type="button" role="tab" id="tab-palo-alto-networks" aria-controls="palo-alto-networks" aria-selected="true"><b>Palo Alto Networks</b><span>Feb 2026 – Present</span></button>
+          <button type="button" role="tab" id="tab-cyberark" aria-controls="cyberark" aria-selected="false" tabindex="-1"><b>CyberArk</b><span>Aug 2023 – Feb 2026</span></button>
+          <button type="button" role="tab" id="tab-sophos" aria-controls="sophos" aria-selected="false" tabindex="-1"><b>Sophos</b><span>May 2022 – Aug 2022</span></button>
+          <button type="button" role="tab" id="tab-faithfulmc-network" aria-controls="faithfulmc-network" aria-selected="false" tabindex="-1"><b>FaithfulMC Network</b><span>Jan 2020 – Aug 2021</span></button>
+        </div>
+        <div>
+          <article class="panel is-open" role="tabpanel" tabindex="0" id="palo-alto-networks" aria-labelledby="tab-palo-alto-networks">
+            <h3>Palo Alto Networks</h3>
+            <p class="where">Staff DevSecOps Engineer, Newton, MA</p>
+            <p class="where no-js">Feb 2026 – Present</p>
+            <div class="role">
+              <ul class="bullets" role="list">
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#signature" /></svg>Enforced container image signing on FedRAMP Kubernetes clusters with Gatekeeper and Ratify, blocking unsigned images and producing audit evidence for assessors.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#trend-down" /></svg>Reduced FedRAMP POA&amp;M vulnerabilities by more than 80% in roughly five weeks by moving to Chainguard base images and automating dependency updates.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#wrench" /></svg>Productized an automated supply chain remediation service: 56% fix acceptance rate and 32% fewer active findings in two months.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#arrows-clockwise" /></svg>Built a serverless automated dependency management system from scratch using OPA and Renovate.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#git-pull-request" /></svg>Implemented an approver process for GitHub SCA/SAST status checks.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#users-three" /></svg>Scrum Master: sprint planning, backlog grooming, and mentoring junior and intern engineers.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="panel" role="tabpanel" tabindex="0" id="cyberark" aria-labelledby="tab-cyberark">
+            <h3>CyberArk</h3>
+            <p class="where">Newton, MA</p>
+            <p class="where no-js">Aug 2023 – Feb 2026</p>
+            <div class="role">
+              <h4>DevSecOps Engineer</h4>
+              <p class="dates">Dec 2025 – Feb 2026</p>
+              <h4>Associate DevSecOps Engineer</h4>
+              <p class="dates">Sep 2024 – Dec 2025</p>
+              <ul class="bullets" role="list">
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#git-branch" /></svg>Led GitHub Enterprise hardening with branch protection rules and pre-receive hooks, via Terraform and API automation, across 35+ organizations and 1,000+ developers.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#bank" /></svg>Contributed to FedRAMP readiness through serverless migration to Terraform, image hardening, and Tenable configuration in Kubernetes.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#infinity" /></svg>Developed and maintained CI/CD pipelines with embedded security gates.</li>
+              </ul>
+            </div>
+            <div class="role">
+              <h4>DevSecOps Co-op</h4>
+              <p class="dates">Aug 2023 – Sep 2024</p>
+              <ul class="bullets" role="list">
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#cloud" /></svg>Managed AWS infrastructure including VPCs, EC2, EKS, S3 and CloudFormation.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#pulse" /></svg>Designed and implemented monitoring, alerting and reporting with Datadog, PagerDuty and CloudWatch.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#lock-key" /></svg>Improved operational security controls such as monitoring, encryption and self-auditing.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#terminal-window" /></svg>Worked with CloudFormation, Helm and Terraform on Windows and Linux.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="panel" role="tabpanel" tabindex="0" id="sophos" aria-labelledby="tab-sophos">
+            <h3>Sophos</h3>
+            <p class="where">Site Reliability Engineer Intern, Burlington, MA</p>
+            <p class="where no-js">May 2022 – Aug 2022</p>
+            <div class="role">
+              <ul class="bullets" role="list">
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#clock" /></svg>Helped run 24x7 production infrastructure for Sophos Mail and Phish Threat.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#rocket-launch" /></svg>Managed deployment updates and uptime across Azure and AWS.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#bell-ringing" /></svg>Configured OpsGenie and Logz.io alerts.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="panel" role="tabpanel" tabindex="0" id="faithfulmc-network" aria-labelledby="tab-faithfulmc-network">
+            <h3>FaithfulMC Network</h3>
+            <p class="where">Manager, Remote</p>
+            <p class="where no-js">Jan 2020 – Aug 2021</p>
+            <div class="role">
+              <ul class="bullets" role="list">
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#currency-circle-dollar" /></svg>Helped lead a Minecraft server that generated over $1 million in revenue.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#users" /></svg>Managed 4 developers and a staff team of 28.</li>
+                <li><svg class="point" viewBox="0 0 256 256" aria-hidden="true"><use href="images/points.svg#hard-drives" /></svg>Kept three servers stable by configuring Bukkit plugins and resolving crashes via Spigot Timings.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section techstack" id="techstack" aria-labelledby="techstack-title">
+      <h2 id="techstack-title">TechStack</h2>
+      <button type="button" class="flow-btn" id="flow-btn">Pause</button>
+      <div class="flow" id="flow">
+        <div class="flow-track">
+          <ul role="list">
+            <li><svg class="logo logo-aws" viewBox="0 0 256 153" aria-hidden="true"><use href="images/tech/aws.svg#logo" /></svg>AWS</li>
+            <li><svg class="logo logo-azure" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/azure.svg#logo" /></svg>Azure</li>
+            <li><svg class="logo logo-kubernetes" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/kubernetes.svg#logo" /></svg>Kubernetes</li>
+            <li><svg class="logo logo-terraform" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/terraform.svg#logo" /></svg>Terraform</li>
+            <li><svg class="logo logo-opa" viewBox="16.37 -1.63 395.51 435.76" aria-hidden="true"><use href="images/tech/opa.svg#logo" /></svg>OPA</li>
+            <li><svg class="logo logo-chainguard" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/chainguard.svg#logo" /></svg>Chainguard</li>
+            <li><svg class="logo logo-renovate" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/renovate.svg#logo" /></svg>Renovate</li>
+            <li><svg class="logo logo-github" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/github.svg#logo" /></svg>GitHub</li>
+            <li><svg class="logo logo-python" viewBox="0 0 256 255" aria-hidden="true"><use href="images/tech/python.svg#logo" /></svg>Python</li>
+            <li><svg class="logo logo-go" viewBox="0 0 512 192" aria-hidden="true"><use href="images/tech/go.svg#logo" /></svg>Go</li>
+            <li><svg class="logo logo-typescript" viewBox="0 0 256 256" aria-hidden="true"><use href="images/tech/typescript.svg#logo" /></svg>TypeScript</li>
+            <li><svg class="logo logo-java" viewBox="0 0 256 346" aria-hidden="true"><use href="images/tech/java.svg#logo" /></svg>Java</li>
+          </ul>
+          <ul role="list" aria-hidden="true">
+            <li><svg class="logo logo-aws" viewBox="0 0 256 153" aria-hidden="true"><use href="images/tech/aws.svg#logo" /></svg>AWS</li>
+            <li><svg class="logo logo-azure" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/azure.svg#logo" /></svg>Azure</li>
+            <li><svg class="logo logo-kubernetes" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/kubernetes.svg#logo" /></svg>Kubernetes</li>
+            <li><svg class="logo logo-terraform" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/terraform.svg#logo" /></svg>Terraform</li>
+            <li><svg class="logo logo-opa" viewBox="16.37 -1.63 395.51 435.76" aria-hidden="true"><use href="images/tech/opa.svg#logo" /></svg>OPA</li>
+            <li><svg class="logo logo-chainguard" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/chainguard.svg#logo" /></svg>Chainguard</li>
+            <li><svg class="logo logo-renovate" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/renovate.svg#logo" /></svg>Renovate</li>
+            <li><svg class="logo logo-github" viewBox="0 0 24 24" aria-hidden="true"><use href="images/tech/github.svg#logo" /></svg>GitHub</li>
+            <li><svg class="logo logo-python" viewBox="0 0 256 255" aria-hidden="true"><use href="images/tech/python.svg#logo" /></svg>Python</li>
+            <li><svg class="logo logo-go" viewBox="0 0 512 192" aria-hidden="true"><use href="images/tech/go.svg#logo" /></svg>Go</li>
+            <li><svg class="logo logo-typescript" viewBox="0 0 256 256" aria-hidden="true"><use href="images/tech/typescript.svg#logo" /></svg>TypeScript</li>
+            <li><svg class="logo logo-java" viewBox="0 0 256 346" aria-hidden="true"><use href="images/tech/java.svg#logo" /></svg>Java</li>
+          </ul>
+        </div>
+      </div>
+      <div class="background">
+        <dl class="facts">
+          <dt>Also use</dt>
+          <dd>Pulumi, R, Helm, Jenkins, Bitbucket, Linux, ServiceNow, VMware, VirtualBox, Wiz, Snyk, Semgrep, Tenable, Black Duck, Trend Micro, GitLeaks</dd>
+          <dt>Standards</dt>
+          <dd>FedRAMP, NIST/CIS, SOC 2, CAIQ, GDPR</dd>
+        </dl>
+        <section aria-labelledby="education-title">
+          <h2 class="visually-hidden" id="education-title">Education and more</h2>
+          <div class="school">
+            <span class="tile" aria-hidden="true">WIT</span>
+            <div>
+              <h3>Wentworth Institute of Technology</h3>
+              <p>BS in Cybersecurity</p>
+            </div>
+          </div>
+          <dl class="facts">
+            <dt>Certification</dt>
+            <dd>AWS Solutions Architect</dd>
+            <dt>Languages</dt>
+            <dd>Russian (native or bilingual), Spanish (working proficiency)</dd>
+          </dl>
+        </section>
+      </div>
+    </section>
   </main>
+
+  <footer class="field contact" id="contact">
+    <h2>Get in touch</h2>
+    <p>Reach out on LinkedIn or by email.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/yashaklebanov/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button type="button" class="btn" id="contact-btn" data-email="yasha.klebanov@proton.me">Copy Email</button>
+      <noscript><a class="btn" href="mailto:yasha.klebanov@proton.me">Email</a></noscript>
+    </div>
+    <small>Photo: William Carpenter</small>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>

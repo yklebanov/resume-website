@@ -1,16 +1,29 @@
 # resume-website
 
-Personal resume/portfolio site for **yashakleb.dev**, currently a "coming soon"
-landing page ([src/index.html](src/index.html), [src/style.css](src/style.css))
-hosted on [GitHub Pages](https://pages.github.com).
+Personal portfolio site for **yashakleb.dev**, hosted on
+[GitHub Pages](https://pages.github.com). Plain HTML, CSS and JavaScript with
+no build step.
 
 ## Layout
 
-- [src/](src) — the static site itself (HTML/CSS). `src/CNAME` pins the
-  custom domain.
+- [src/](src) — the static site itself. `src/CNAME` pins the custom domain.
+  - [index.html](src/index.html) — the whole site: opening, the four
+    specialities as pipeline stages, experience, TechStack, education and
+    contact
+  - [contact.html](src/contact.html) — forwards older links to the contact
+    section
+  - [style.css](src/style.css) and [script.js](src/script.js) — the only
+    styles and scripts. Keep it that way: the deploy workflow
+    cache-busts those two names.
+  - [images/](src/images) and [fonts/](src/fonts) — self-hosted, so the site
+    makes no third-party requests
+- [GLOSSARY.md](GLOSSARY.md) — the terms used in the site's content.
 - [.github/workflows/deploy.yml](.github/workflows/deploy.yml) — builds and
   publishes [src/](src) to GitHub Pages on every push to `main` (enable
   Pages in the repo's Settings → Pages, source: **GitHub Actions**).
+
+To preview the site locally, run `python3 -m http.server 8000 -d src` and open
+<http://localhost:8000>.
 
 ## Changelog
 
