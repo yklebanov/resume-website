@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Redesign landing page and add About Me page
+- Redesign landing page and add About Me page (#10)
 
 ## [0.2.0] - 2026-12-25
 
